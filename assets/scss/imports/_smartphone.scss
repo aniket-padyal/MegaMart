@@ -1,0 +1,191 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.smartphone-section {
+  margin: 80px 0;
+
+  .section-heading .right {
+    cursor: pointer;
+
+    .right-arrow img {
+      transition: transform 0.25s ease;
+    }
+
+    &.active .right-arrow img {
+      transform: rotate(90deg);
+    }
+  }
+
+  .carousel-wrapper {
+    position: relative;
+    margin-top: 40px;
+
+    // Buttons visible by default on ALL screens
+    .scroll-btn {
+      @include flex-center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid $color-border;
+      background-color: rgba($color-white, 0.95);
+      color: $color-primary;
+      box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+      cursor: pointer;
+      transition:
+        opacity 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+      &:hover {
+        background-color: $color-primary;
+        color: $color-white;
+        border-color: $color-primary;
+      }
+
+      // Positioned inside the start & end edges of .carousel-wrapper
+      &.start {
+        inset-inline-start: 8px;
+      }
+
+      &.end {
+        inset-inline-end: 8px;
+      }
+
+      // Auto-hidden when at scroll start/end or if all cards fit on screen
+      &:disabled {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    // Hide scroll buttons when "View All" grid is expanded
+    &.is-expanded .scroll-btn {
+      display: none;
+    }
+  }
+
+  .smartphone-options {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    scrollbar-width: none; 
+
+    &::-webkit-scrollbar {
+      display: none; // Chrome, Safari, Edge
+    }
+
+    .smartphone-card {
+      border: 1px solid $color-border;
+      width: 222px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease-in;
+
+      &:hover {
+        border: 1px solid $color-primary;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+      }
+
+      .smartphone-image {
+        background-color: $color-background-1;
+        width: 100%;
+        height: 189px;
+        @include flex-center;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        position: relative;
+
+        .offer {
+          width: 50px;
+          height: 52px;
+          @include flex-center;
+          text-align: center;
+          font-size: 14px;
+          background-color: $color-primary;
+          color: $color-white;
+          border-bottom-left-radius: 16px;
+          border-top-right-radius: 16px;
+          line-height: 18px;
+          position: absolute;
+          top: 0;
+          right: 0;
+        }
+      }
+
+      .smartphone-info {
+        padding: 10px;
+
+        .productName {
+          color: $color-heading;
+        }
+
+        .prices {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          .selling-price {
+            color: $color-heading;
+          }
+
+          .original-price {
+            font-weight: 400;
+            text-decoration: line-through;
+          }
+        }
+
+        .horizontal-line {
+          border-bottom: 1px solid $color-border;
+          margin: 6px 0;
+        }
+
+        .saved {
+          color: #249b3e;
+        }
+      }
+    }
+
+    // Expanded "View All" Grid State (All Screens)
+    // &.expanded {
+    //   flex-wrap: wrap;
+    //   justify-content: flex-start;
+    //   overflow-x: visible;
+    //   gap: 16px;
+
+    //   @media (max-width: 768px) {
+    //     justify-content: center;
+    //     gap: 12px;
+
+    //     .smartphone-card {
+    //       width: calc(50% - 6px); // 2 columns on mobile
+    //     }
+    //   }
+    // }
+  }
+}
+
+@include respond-to("mobile-lg") {
+  .smartphone-section .smartphone-options .smartphone-card {
+    width: 190px;
+
+    .smartphone-image {
+      height: 180px;
+
+      .offer {
+        width: 40px;
+        height: 42px;
+        font-size: 12px;
+      }
+    }
+  }
+}

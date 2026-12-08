@@ -1,0 +1,97 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.essential-section {
+  margin: 100px 0;
+
+  .carousel-wrapper {
+    position: relative;
+    margin-top: 40px;
+
+    .scroll-btn {
+      @include flex-center;
+      position: absolute;
+      top: 89px; // Centered vertically over the 178px .product-image box
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid $color-border;
+      background-color: rgba($color-white, 0.95);
+      color: $color-primary;
+      box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background-color: $color-primary;
+        color: $color-white;
+        border-color: $color-primary;
+      }
+
+      &.start {
+        inset-inline-start: 8px;
+      }
+
+      &.end {
+        inset-inline-end: 8px;
+      }
+
+      &:disabled {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+  }
+
+  .essential-option {
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    scrollbar-width: none; // Firefox
+
+    &::-webkit-scrollbar {
+      display: none; // Chrome, Safari, Edge
+    }
+
+    .essential-card {
+      @include flex(
+        $direction: column,
+        $align: center,
+        $justify: space-between
+      );
+      flex-shrink: 0; // Keeps 178px width intact when scrolling
+      scroll-snap-align: start;
+
+      .product-image {
+        width: 178px;
+        height: 178px;
+        @include flex-center;
+        border-radius: 16px;
+        background: $color-background-1;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.25s ease-in;
+
+        &:hover {
+          border: 1px solid $color-primary;
+          box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+        }
+      }
+
+      .text {
+        text-align: center;
+        margin-top: 20px;
+
+        .product-offer {
+          color: $color-heading;
+        }
+      }
+    }
+  }
+}

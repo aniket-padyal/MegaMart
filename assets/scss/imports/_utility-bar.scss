@@ -1,0 +1,64 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.utility-bar {
+  background: $color-background-1;
+
+  .utility-bar-wrapper {
+    min-height: 43px;
+    @include justify-between;
+    gap: 16px;
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .icomoon-icon {
+        color: $color-primary;
+      }
+
+      .utility-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.25s ease-in;
+
+        &.location {
+          strong {
+            transition: color 0.25s ease-in;
+          }
+
+          &:hover strong {
+            color: $color-primary;
+          }
+        }
+
+        &:hover .item-text {
+          color: $color-primary;
+        }
+      }
+    }
+  }
+}
+
+@include respond-to("tablet") {
+  .offers .item-text {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .track .item-text {
+    display: none;
+  }
+}
+
+@include respond-to("mobile-lg") {
+  .location .item-text {
+    display: none;
+  }
+}

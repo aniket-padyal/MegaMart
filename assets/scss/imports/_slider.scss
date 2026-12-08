@@ -1,0 +1,219 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.slider-section {
+  padding-inline: 45px;
+  margin: 30px 0;
+
+  .container {
+    position: relative;
+  }
+
+  .slider-wrapper {
+    height: 316px;
+    border-radius: 16px;
+    background: $color-background-2; // Fallback color before JS loads
+    position: relative;
+    overflow: hidden;
+
+    // 1. NO z-index or position here so children can layer around .slider-mask
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s ease-in-out;
+    }
+
+    // 2. Slide background sits at the very base (Layer 1)
+    .slide {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0px 80px;
+      gap: 10px;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+
+    // 3. Mask sits right on top of the slide background, below everything else (Layer 2)
+    .slider-mask {
+      z-index: 2;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      pointer-events: none;
+
+      img {
+        height: 100%;
+        width: auto;
+        display: block;
+      }
+    }
+
+    // 4. Text sits ABOVE the mask (Layer 3)
+    .slider-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 70px;
+    }
+
+    // 5. Watch image sits ABOVE the mask (Layer 3)
+    .slider-right {
+      width: 268px;
+      position: relative;
+      z-index: 10;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    }
+
+    // 6. Dots sit ABOVE everything inside the card (Layer 4)
+    .dots {
+      position: absolute;
+      bottom: 28px;
+      left: 80px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 15;
+
+      div {
+        width: 8px;
+        height: 8px;
+        background-color: rgba($color-white, 0.5);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.active {
+          width: 24px;
+          border-radius: 4px;
+          background-color: $color-white;
+        }
+      }
+    }
+  }
+
+  // 7. Side arrows sit at the very top outside the card (Layer 5)
+  .direction-buttons {
+    z-index: 30;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 24px;
+    right: 24px;
+    pointer-events: none;
+
+    .arrow-button {
+      height: 86px;
+      width: 86px;
+      @include flex-center;
+      background-color: $color-background-3;
+      border-radius: 50%;
+      border: 8px solid $color-white;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: auto;
+      cursor: pointer;
+      // border: 1px solid black;
+    }
+
+    .left-arrow {
+      left: -43px;
+    }
+
+    .right-arrow {
+      right: -43px;
+    }
+  }
+}
+
+@media (max-width: 1111px) {
+  .slider-text .slider-sub-heading,
+  .slider-text .slider-heading {
+    line-height: normal;
+  }
+
+  .slider-wrapper .slider-left {
+    margin-bottom: 0;
+  }
+}
+
+@include respond-to("tablet") {
+  .slider-section {
+    padding-inline: 0;
+  margin: 20px 0;
+
+    .slider-wrapper {
+      height: 230px;
+      .slide {
+        padding: 0 40px;
+      }
+
+      .slider-left {
+        margin-bottom: 70px;
+      }
+
+      .slider-right {
+        width: 180px;
+      }
+
+      .dots {
+        left: 40px;
+        bottom: 30px;
+      }
+    }
+
+    .direction-buttons .arrow-button {
+      display: none;
+      pointer-events: none;
+    }
+  }
+}
+
+@include respond-to("mobile-lg") {
+  .slider-section .slider-wrapper {
+    height: 170px;
+    .slide {
+      padding: 0 20px;
+    }
+
+    .slider-left {
+      margin-bottom: 30px;
+    }
+
+    .slider-right {
+      width: 136px;
+    }
+
+    .dots {
+      left: 20px;
+      bottom: 20px;
+
+      div {
+        width: 6px;
+        height: 6px;
+
+        &.active {
+          width: 20px;
+          border-radius: 4px;
+        }
+      }
+    }
+  }
+}
+
+

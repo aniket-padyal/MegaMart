@@ -1,0 +1,125 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.brand-section {
+  margin: 40px 0;
+
+  .brand-slider-wrapper {
+    margin-top: 24px;
+    overflow: hidden; // Hides cards beyond the 3 visible ones
+    width: 100%;
+
+    .card-slides-track {
+      display: flex;
+      gap: 16px; // Space between the 3 cards
+      transition: transform 0.4s ease-in-out;
+
+      .slide {
+        flex: 0 0 calc((100% - 32px) / 3); // Fits 3 cards evenly inside .container
+        height: 207px;
+        @include justify-between;
+        border-radius: 16px;
+        padding: 0 22px;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+
+        .left {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+          position: relative;
+          z-index: 10;
+
+          span {
+            letter-spacing: 0.1em; // Fixed: CSS letter-spacing uses em/px, not %
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-weight: 400;
+            font-size: 14px;
+          }
+
+          .brand-logo {
+            // height: 44px;
+            img {
+              height: 100%;
+              width: auto;
+              display: block;
+            }
+          }
+
+          h1 {
+            margin: 0;
+            font-size: 24px;
+          }
+        }
+
+        .right {
+          position: absolute;
+          right: -20px;
+          bottom: -112px;
+          pointer-events: none;
+          z-index: 10;
+
+          .brand-image img {
+            display: block;
+            max-width: 100%;
+          }
+        }
+
+        .brand-mask {
+          position: absolute;
+          top: 0;
+          right: 0;
+          height: 100%;
+          z-index: 1;
+          pointer-events: none;
+
+          img {
+            height: 100%;
+            width: auto;
+            display: block;
+          }
+        }
+      }
+    }
+  }
+
+  // Centered pagination dots below slider
+  .card-slider-dots {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    div {
+      width: 8px;
+      height: 8px;
+      background-color: #d9d9d9;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.active {
+        width: 24px;
+        border-radius: 4px;
+        background-color: $color-primary;
+      }
+    }
+  }
+
+  // Responsive breakpoints
+  @media (max-width: 992px) {
+    .brand-slider-wrapper .card-slides-track .slide {
+      flex: 0 0 calc((100% - 16px) / 2); // 2 cards on tablets
+    }
+  }
+
+  @media (max-width: 600px) {
+    .brand-slider-wrapper .card-slides-track .slide {
+      flex: 0 0 100%; // 1 card on mobile
+    }
+  }
+}

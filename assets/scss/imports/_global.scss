@@ -1,0 +1,80 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+// Strictly structure and custom interactive states
+.img-card {
+  -webkit-user-drag: none;
+  height: auto;
+
+  // Note: consider shifting this scale animation to a specific class
+  // like .img-card so it doesn't affect small UI icons globally.
+  transition: transform 0.25s ease-out;
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1201px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.vertical-line {
+  // width: 1px;
+  height: 18px;
+  flex-shrink: 0;
+  border-right: 1px solid #d9d9d9;
+}
+
+.section-heading {
+  @include justify-between;
+  border-bottom: 2px solid $color-border;
+
+  h1 {
+    border-bottom: 3px solid $color-primary;
+    padding-bottom: 12px;
+    margin: 0;
+
+    span {
+      font-size: 24px;
+      color: $color-primary;
+    }
+  }
+
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: $color-heading;
+    cursor: pointer;
+
+    .right-arrow {
+      height: 18px;
+
+      img {
+        height: 100%;
+      }
+    }
+  }
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  // border: 1px solid black;
+  // width: min-content;
+  margin: 20px 0;
+  // display: inline;
+  transition: color 0.25s ease-in;
+
+  .icomoon-icon {
+    font-size: 14px;
+  }
+
+  &:hover span {
+    color: $color-primary;
+  }
+}

@@ -1,0 +1,140 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.toggle-options-bar {
+  border-top: 1px solid $color-line;
+  border-bottom: 1px solid $color-line;
+  background-color: $color-white;
+
+  // Scope position: relative only to this section's .container
+  .container {
+    position: relative;
+  }
+
+  .toggle-options {
+    height: 70px;
+    @include justify-between;
+
+    .toggle-options-card {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      background-color: $color-background-3;
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.25s ease-in;
+
+      .toggle-options-text,
+      .icomoon-icon {
+        color: $color-heading;
+        transition:
+          color 0.25s ease-in,
+          transform 0.25s ease-in;
+      }
+
+      &:hover {
+        background: $color-primary;
+
+        .toggle-options-text,
+        .icomoon-icon {
+          color: $color-white;
+        }
+      }
+
+      &.active {
+        background-color: $color-primary;
+        border: 1px solid $color-primary;
+
+        .toggle-options-text,
+        .icomoon-icon {
+          color: $color-white;
+        }
+
+        .icomoon-icon {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+
+  // Matches .container width cleanly
+  .mega-menu {
+    position: absolute;
+    top: calc(100% + 1px); 
+    width: 100%;
+    background-color: $color-white;
+    // border: 1px solid $color-line;
+    // border-top: none;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+    z-index: 100;
+
+    &.open {
+      grid-template-rows: 1fr;
+    }
+
+    .mega-menu-inner {
+      overflow: hidden;
+    }
+
+    .mega-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 28px 32px; // Added left/right padding inside the dropdown box
+    }
+
+    .mega-menu-col {
+      h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: $color-heading;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid $color-line;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          margin-bottom: 8px;
+
+          a {
+            text-decoration: none;
+            font-size: 14px;
+            color: $color-heading;
+            transition: color 0.2s ease-in;
+
+            &:hover {
+              color: $color-primary;
+            }
+          }
+        }
+      }
+    }
+  }
+
+ 
+}
+
+@media (max-width: 1111px) {
+  .toggle-options {
+    display: none !important;
+    border-top: 1px solid $color-line;
+  }
+}
+
+@media (min-width: 769px) {
+  .toggle-options-bar .container .search-bar {
+    display: none;
+  }
+}

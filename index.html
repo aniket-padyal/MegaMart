@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- lenis CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
+    />
+
+    <!-- icomoon -->
+    <link rel="stylesheet" href="assets/scss/icomoon/style.css" />
+
+    <!-- main stylesheet -->
+    <link rel="stylesheet" href="./assets/scss/style.css" />
+    <title>MegaMart</title>
+  </head>
+
+  <body>
+    <header>
+      <!-- utility bar -->
+      <div id="utility-bar" class="utility-bar">
+        <div class="container">
+          <div class="utility-bar-wrapper">
+            <span class="welcome-text">Welcome to Megamart!</span>
+
+            <div class="utility-actions">
+              <div class="utility-item location">
+                <span class="icomoon-icon icon-location"></span>
+                <span class="item-text"
+                  >Deliver to <strong>400060</strong></span
+                >
+              </div>
+
+              <div class="vertical-line"></div>
+
+              <!-- Anchor tags because these navigate to different pages -->
+              <div class="utility-item track">
+                <span class="icomoon-icon icon-truck"></span>
+                <span class="item-text">Track your order</span>
+              </div>
+
+              <div class="vertical-line"></div>
+
+              <div class="utility-item offers">
+                <span class="icomoon-icon icon-price-tag"></span>
+                <span class="item-text">All offers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- navbar -->
+      <nav id="navbar" class="navbar">
+        <div class="container">
+          <div class="nav-wrapper">
+            <div class="left">
+              <div class="menu-icon" id="menu-icon">
+                <img src="assets/images/icons/Menu.svg" alt="" />
+              </div>
+
+              <div class="logo">
+                <img
+                  src="assets/images/logos/MegaMart.svg"
+                  alt="Main-mega-mart-logo"
+                />
+              </div>
+            </div>
+
+            <div class="right">
+              <div class="search-bar">
+                <div class="search-icon">
+                  <img src="assets/images/icons/Search.svg" alt="search-icon" />
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="Search essentials, groceries and more..."
+                  name=""
+                  id=""
+                />
+
+                <div class="list">
+                  <img src="assets/images/icons/List.svg" alt="list-icon" />
+                </div>
+              </div>
+
+              <div class="cart">
+                <div class="cart-wrapper">
+                  <div class="icons user-icon">
+                    <img src="assets/images/icons/User.svg" alt="" />
+                  </div>
+
+                  <span class="text">Sign Up/Sign In</span>
+                </div>
+
+                <div class="vertical-line"></div>
+
+                <a href="/cart.html" rel="noopener noreferrer">
+                  <div class="cart-wrapper">
+                    <span
+                      class="icomoon-icon icon-cart"
+                      aria-hidden="true"
+                    ></span>
+
+                    <span class="text">Cart</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div id="main-menu" class="main-menu">
+            <div class="main-menu-inner">
+              <div class="search-bar">
+                <div class="search-icon">
+                  <img src="assets/images/icons/Search.svg" alt="search-icon" />
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="Search essentials, groceries and more..."
+                  name=""
+                  id=""
+                />
+
+                <div class="list">
+                  <img src="assets/images/icons/List.svg" alt="list-icon" />
+                </div>
+              </div>
+              <div class="main-menu-content" id="main-menu-content">
+                <!-- <div class="menu-options-card" data-id="${option.id}">
+                  <span class="menu-options-text">Groceries</span>
+                  <span
+                    class="icomoon-icon icon-circle-down"
+                    aria-hidden="true"
+                  ></span>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- category toggle bar -->
+      <div id="toggle-options-bar" class="toggle-options-bar">
+        <div class="container">
+          <div id="toggle-options" class="toggle-options">
+            <!-- mutated data using map -->
+          </div>
+
+          <!-- Slide-down Mega Menu  -->
+          <div id="mega-menu" class="mega-menu">
+            <div class="mega-menu-inner">
+              <div id="mega-menu-content">
+                <!-- injected dynamically via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- slider section here -->
+      <section id="slider-section" class="slider-section">
+        <div class="container">
+          <div class="slider-wrapper">
+            <div id="slides-track" class="slides-track"></div>
+
+            <!-- dots for moving from one image to another -->
+            <div class="dots"></div>
+          </div>
+
+          <div class="direction-buttons">
+            <div class="arrow-button left-arrow">
+              <img src="assets/images/icons/Arrow-Left.svg" alt="left-arrow" />
+            </div>
+            <div class="arrow-button right-arrow">
+              <img
+                src="assets/images/icons/Arrow-Right.svg"
+                alt="right-arrow"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- smartphone section -->
+      <section id="smartphone-section" class="smartphone-section">
+        <div class="container">
+          <div class="section-heading">
+            <h1>Grab the best deal on <span>Smartphones</span></h1>
+
+            <div class="right" id="view-all-btn">
+              <span>View All</span>
+              <div class="right-arrow">
+                <img
+                  src="assets/images/icons/Arrow-Right.svg"
+                  alt="right-arrow"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-wrapper">
+            <button
+              id="scroll-left"
+              class="scroll-btn start"
+              aria-label="Scroll Left"
+            >
+              &#10094;
+            </button>
+
+            <div id="smartphone-options" class="smartphone-options">
+              <!-- JS injects .smartphone-card items here -->
+            </div>
+
+            <button
+              id="scroll-right"
+              class="scroll-btn end"
+              aria-label="Scroll Right"
+            >
+              &#10095;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- category section -->
+      <section id="category-section" class="category-section">
+        <div class="container">
+          <div class="section-heading">
+            <h1>Shop From <span>Top Categories</span></h1>
+
+            <div class="right">
+              <span>View All</span>
+              <div class="right-arrow">
+                <img
+                  src="assets/images/icons/Arrow-Right.svg"
+                  alt="right-arrow"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-wrapper">
+            <button
+              id="category-scroll-left"
+              class="scroll-btn start"
+              aria-label="Scroll Left"
+            >
+              &#10094;
+            </button>
+
+            <div id="category-option" class="category-option"></div>
+
+            <button
+              id="category-scroll-right"
+              class="scroll-btn end"
+              aria-label="Scroll Right"
+            >
+              &#10095;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- brand section -->
+      <section id="brand-section" class="brand-section">
+        <div class="container">
+          <div class="section-heading">
+            <h1>Top <span>Electric Brands</span></h1>
+
+            <div class="right">
+              <span>View All</span>
+              <div class="right-arrow">
+                <img
+                  src="assets/images/icons/Arrow-Right.svg"
+                  alt="right-arrow"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="brand-slider-wrapper" class="brand-slider-wrapper">
+            <div class="card-slides-track" id="card-slides-track"></div>
+          </div>
+
+          <div class="card-slider-dots" id="card-slider-dots"></div>
+        </div>
+      </section>
+
+      <!-- essential section -->
+      <section id="essential-section" class="essential-section">
+        <div class="container">
+          <div class="section-heading">
+            <h1>Daily <span>Essentials</span></h1>
+
+            <div class="right">
+              <span>View All</span>
+              <div class="right-arrow">
+                <img
+                  src="assets/images/icons/Arrow-Right.svg"
+                  alt="right-arrow"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-wrapper">
+            <button
+              id="essential-scroll-left"
+              class="scroll-btn start"
+              aria-label="Scroll Left"
+            >
+              &#10094;
+            </button>
+
+            <div id="essential-option" class="essential-option"></div>
+
+            <button
+              id="essential-scroll-right"
+              class="scroll-btn end"
+              aria-label="Scroll Right"
+            >
+              &#10095;
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-wrapper">
+          <div class="left">
+            <div class="footer-logo">
+              <img src="assets/images/logos/FooterMegaMart.svg" alt="" />
+            </div>
+
+            <div class="contact">
+              <h2>Contact Us</h2>
+
+              <div class="whatsapp">
+                <div class="whatsapp-icon">
+                  <img
+                    src="assets/images/icons/WhatsApp.svg"
+                    alt="whatsapp-icon"
+                  />
+                </div>
+                <div class="info-text">
+                  <p>Whats App</p>
+                  <p class="number">+1 202-918-2132</p>
+                </div>
+              </div>
+
+              <div class="call">
+                <div class="contact-icon">
+                  <img src="assets/images/icons/Call.svg" alt="contact-icon" />
+                </div>
+                <div class="info-text">
+                  <p>Call Us</p>
+                  <p class="number">+1 202-918-2132</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="download-app">
+              <h2>Download App</h2>
+
+              <div class="platform-images">
+                <div class="image app-store-image">
+                  <img src="assets/images/logos/app-store.svg" alt="" />
+                </div>
+                <div class="image play-store-image">
+                  <img src="assets/images/logos/play-store.svg" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="categories">
+              <h2>Most Popular Categories</h2>
+
+              <ul>
+                <li><a href="#">Staples</a></li>
+                <li><a href="#">Beverages</a></li>
+                <li><a href="#">Personal Care</a></li>
+                <li><a href="#">Home Care</a></li>
+                <li><a href="#">Baby Care</a></li>
+                <li><a href="#">Vegetables & Fruits</a></li>
+                <li><a href="#">Snacks & Foods</a></li>
+                <li><a href="#">Diary & Bakery</a></li>
+              </ul>
+            </div>
+
+            <div class="services">
+              <h2>Customer Services</h2>
+
+              <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">E-waste Policy</a></li>
+                <li><a href="#">Cancellations & Return Policy</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="horizontal-line"></div>
+
+        <h2 class="copyright">
+          © 2026 All rights reserved. Reliance Retail Ltd.
+        </h2>
+      </div>
+
+      <div class="footer-mask">
+        <img src="assets/images/mask/footer-mask.png" alt="" />
+      </div>
+    </footer>
+
+    <!-- lenis CDN -->
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+
+    
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

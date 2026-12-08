@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- icomoon -->
+    <link rel="stylesheet" href="assets/scss/icomoon/style.css" />
+
+    <link rel="stylesheet" href="./assets/scss/style.css" />
+
+    <title>Products</title>
+  </head>
+
+  <body>
+    <!-- navbar -->
+    <nav id="navbar" class="navbar">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="left">
+            <a href="/index.html">
+              <div class="logo">
+                <img
+                  src="assets/images/logos/MegaMart.svg"
+                  alt="Main-mega-mart-logo"
+                />
+              </div>
+            </a>
+          </div>
+
+          <div class="right">
+            <div class="search-bar">
+              <div class="search-icon">
+                <img src="assets/images/icons/Search.svg" alt="search-icon" />
+              </div>
+
+              <input
+                type="text"
+                placeholder="Search essentials, groceries and more..."
+                name=""
+                id=""
+              />
+
+              <div class="list">
+                <img src="assets/images/icons/List.svg" alt="list-icon" />
+              </div>
+            </div>
+
+            <div class="cart">
+              <a href="/listWish.html" rel="noopener noreferrer">
+                <div class="cart-wrapper">
+                  <div class="icons user-icon">
+                    <span
+                      class="icomoon-icon icon-heart"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                </div>
+              </a>
+
+              <div class="vertical-line"></div>
+
+              <a href="/cart.html" rel="noopener noreferrer">
+                <div class="cart-wrapper">
+                  <div class="icons cart-icon">
+                    <span
+                      class="icomoon-icon icon-cart"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="main-menu" class="main-menu">
+          <div class="main-menu-inner">
+            <div class="search-bar">
+              <div class="search-icon">
+                <img src="assets/images/icons/Search.svg" alt="search-icon" />
+              </div>
+
+              <input
+                type="text"
+                placeholder="Search essentials, groceries and more..."
+                name=""
+                id=""
+              />
+
+              <div class="list">
+                <img src="assets/images/icons/List.svg" alt="list-icon" />
+              </div>
+            </div>
+            <div class="main-menu-content" id="main-menu-content">
+              <!-- <div class="menu-options-card" data-id="${option.id}">
+                  <span class="menu-options-text">Groceries</span>
+                  <span
+                    class="icomoon-icon icon-circle-down"
+                    aria-hidden="true"
+                  ></span>
+                </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div class="all-products-section">
+        <div class="container">
+          <h1 id="category-heading">All Products</h1>
+          <div id="all-products-grid" class="products-grid"></div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./category.js"></script>
+  </body>
+</html>

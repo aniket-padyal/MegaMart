@@ -1,0 +1,58 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+/* Font HK Grotesk */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  background-color: $color-white;
+  color: $color-text;
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+h1,
+h2,
+p,
+span {
+  text-transform: none;
+  margin: 0;
+}
+
+h1 {
+  @include fluid-font(18px, 24px);
+  font-weight: bold;
+}
+
+h2 {
+  @include fluid-font(16px, 20px);
+  font-weight: 700;
+}
+
+p {
+  @include fluid-font(14px, 16px);
+  font-weight: 600;
+}
+
+span {
+  @include fluid-font(13px, 14px);
+  font-weight: 600;
+  display: inline-block;
+}
+
+.slider-heading {
+  @include fluid-font(20px, 63px);
+  font-weight: 700;
+  color: $color-white;
+}
+
+.slider-sub-heading {
+  @include fluid-font(16px, 30px);
+  font-weight: 600;
+  color: $color-white;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 16px;
+}
