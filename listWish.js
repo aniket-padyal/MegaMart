@@ -1,15 +1,20 @@
-const WISHLIST_KEY = "megamart_wishlist";
+import { getCurrentUser } from "./auth.js";
+
+function getWishlistKey() {
+  const user = getCurrentUser();
+  return user ? `megamart_wishlist_${user.id}` : "megamart_wishlist_guest";
+}
 
 export function getWishlist() {
   try {
-    return JSON.parse(localStorage.getItem(WISHLIST_KEY)) || [];
+    return JSON.parse(localStorage.getItem(getWishlistKey())) || [];
   } catch {
     return [];
   }
 }
 
 function saveWishlist(wishlist) {
-  localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+  localStorage.setItem(getWishlistKey(), JSON.stringify(wishlist));
   window.dispatchEvent(new Event("wishlistUpdated"));
 }
 

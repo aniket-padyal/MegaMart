@@ -1,22 +1,26 @@
-const CART_KEY = "megamart_cart";
+import { getCurrentUser } from "./auth.js";
+
+function getCartKey() {
+  const user = getCurrentUser();
+  return user ? `megamart_cart_${user.id}` : "megamart_cart_guest";
+}
 
 export function getCart() {
   try {
-    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    return JSON.parse(localStorage.getItem(getCartKey())) || [];
   } catch {
     return [];
   }
 }
 
 function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  localStorage.setItem(getCartKey(), JSON.stringify(cart));
   window.dispatchEvent(new Event("cartUpdated"));
 }
 
 export function addToCart(product, quantity = 1) {
   if (quantity <= 0) return;
   
-
   const cart = getCart();
   const existingItem = cart.find((item) => item.id === product.id);
 
