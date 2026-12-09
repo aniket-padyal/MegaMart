@@ -1,0 +1,193 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.modal-overlay {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: grayscale(50%) blur(4px);
+  -webkit-backdrop-filter: grayscale(50%) blur(4px);
+  @include flex-center;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease-in,
+    visibility 0.25s ease-in;
+
+  &.active {
+    opacity: 1;
+    pointer-events: all;
+    visibility: visible;
+  }
+
+  .form {
+    width: 100%;
+    max-width: 426px; // Makes the form responsive on smaller mobile screens
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: $color-background-1;
+    border: 3px solid #dddddd;
+    padding: 45px;
+    border-radius: 10px;
+    margin: 0 20px;
+    position: relative;
+    transition: border-color 0.25s ease-in;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+
+    .sub-heading {
+      margin: 15px 0 30px 0;
+      text-align: center;
+    }
+
+    .textfield-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .text-field {
+        position: relative; // Allows absolute positioning elements inside
+        display: flex;
+        flex-direction: column;
+
+        input {
+          width: 100%;
+          padding: 10px;
+          padding-right: 40px; // Leaves room so typed text doesn't overlap the eye icon
+          border-radius: 5px;
+          border: 2px solid #dddddd;
+          transition: border-color 0.25s ease-in;
+
+          &:focus {
+            outline: none;
+            border-color: $color-primary;
+          }
+        }
+
+        .eye-icon {
+          position: absolute;
+          right: 12px;
+          top: 12px; // Aligns perfectly to the center of the input field
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          font-size: 16px;
+          color: #888888;
+          padding: 0;
+
+          &:focus {
+            outline: 1px solid $color-primary;
+          }
+        }
+
+        .error-msg {
+          display: block;
+          color: #ff4d4d;
+          font-size: 0.75rem;
+          margin-top: 4px;
+          text-align: left;
+          min-height: 16px; // Prevents the form from layout shifting when errors appear
+        }
+      }
+    }
+
+    button[type="submit"] {
+      background: $color-primary;
+      color: #dddddd;
+      width: 180px;
+      height: 40px;
+      font-size: 18px;
+      border: transparent;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      .spinner {
+        display: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top-color: #dddddd;
+        border-right-color: #dddddd;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+      }
+
+      &:disabled {
+        background: #cccccc;
+        color: #888888;
+        cursor: not-allowed;
+        opacity: 0.8;
+
+        .spinner {
+          display: inline-block;
+          border-top-color: #888888;
+          border-right-color: #888888;
+        }
+      }
+    }
+
+    .login-text {
+      margin: 40px 0 20px 0;
+      a {
+        color: $color-primary;
+        font-size: 14px;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .term-policy {
+      margin: 10px 0;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.4;
+
+      a {
+        color: $color-primary;
+        font-size: 12px;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .close-icon {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      padding: 0;
+
+      &:focus {
+        outline: 1px solid $color-primary;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
