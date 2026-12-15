@@ -137,7 +137,7 @@ authForm.addEventListener("submit", (e) => {
 function updateNavbarUI() {
   const user = getCurrentUser();
   if (authText) {
-    authText.textContent = user ? `${user.name} (Sign Out)` : "Sign Up/Sign In";
+    authText.textContent = user ? `${user.name} (Sign Out)` : "Log In";
   }
 }
 
