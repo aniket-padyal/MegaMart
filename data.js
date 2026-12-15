@@ -359,7 +359,7 @@ export const categories = [
     // slug: "laptops,smartphones,tablets",
   },
   {
-    image: "assets/images/category/furniture.png",
+    image: "assets/images/category/Furniture.png",
     categoryName: "Furniture",
     slug: "furniture",
   },
