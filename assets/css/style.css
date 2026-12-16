@@ -163,6 +163,13 @@ textarea:not([rows]) {
   color: #008ecc;
 }
 
+a,
+button,
+img,
+[role=button] {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background-color: #ffffff;
   color: #666666;

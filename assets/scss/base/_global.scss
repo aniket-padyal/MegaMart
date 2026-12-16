@@ -78,3 +78,12 @@
     color: $color-primary;
   }
 }
+
+
+// Apply globally to all links, buttons, and clickable images
+a,
+button,
+img,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
