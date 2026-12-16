@@ -74,7 +74,11 @@ export function initSearch() {
 
 function renderDropdown(products, keyword, dropdown) {
   if (!products || products.length === 0) {
-    dropdown.innerHTML = `<p class="search-dropdown__empty">No products found for "${keyword}"</p>`;
+    // textContent, not innerHTML: keyword is what the user typed
+    const message = document.createElement("p");
+    message.className = "search-dropdown__empty";
+    message.textContent = `No products found for "${keyword}"`;
+    dropdown.replaceChildren(message);
     dropdown.classList.add("is-open");
     return;
   }
@@ -101,8 +105,6 @@ function renderDropdown(products, keyword, dropdown) {
 
   dropdown.classList.add("is-open");
 }
-
-initSearch();
 
 
 // const LISTING_PAGE = "product-category.html";

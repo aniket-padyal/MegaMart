@@ -44,9 +44,12 @@ async function loadProducts() {
     : await getProductsByCategory(slug);
 
   if (!products || products.length === 0) {
-    productsGrid.innerHTML = searchQuery
-      ? `<p>No products found for "${searchQuery}"</p>`
-      : "<p>Nothing to show here</p>";
+    // textContent, not innerHTML: searchQuery comes from the URL
+    const message = document.createElement("p");
+    message.textContent = searchQuery
+      ? `No products found for "${searchQuery}"`
+      : "Nothing to show here";
+    productsGrid.replaceChildren(message);
     return;
   }
 
