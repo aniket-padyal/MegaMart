@@ -52,7 +52,7 @@ The entry file is `assets/scss/style.scss`. It pulls in partials from these fold
 - `sections/`: home page sections (slider, smartphones, categories, top brands, essentials)
 - `pages/`: cart, product view, wishlist
 
-Compile it to `assets/css/style.css`. The committed CSS includes vendor prefixes, so use a compiler with autoprefixing turned on, such as the VS Code Live Sass Compiler with its save path set to `/assets/css`. Plain Sass works too, but it leaves the prefixes out:
+Compile it to `assets/css/style.css`. The committed CSS includes vendor prefixes, so use a compiler with autoprefixing turned on, such as the VS Code Live Sass Compiler. The project's `.vscode/settings.json` already sets its save path to `/assets/css`, so just click **Watch Sass**. Plain Sass works too, but it leaves the prefixes out:
 
 ```bash
 npx sass --watch assets/scss/style.scss assets/css/style.css
