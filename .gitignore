@@ -5,7 +5,9 @@ node_modules/
 .sass-cache/
 
 # Editor / IDE
-.vscode/
+# Share the project's VS Code settings (Live Sass Compiler output path), ignore the rest
+.vscode/*
+!.vscode/settings.json
 .idea/
 
 # OS files
