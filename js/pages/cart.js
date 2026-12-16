@@ -6,6 +6,7 @@ import {
   clearCart,
 } from "../services/cart.js";
 import { initCartBadge } from "../components/cart-badge.js";
+import { initSearch } from "../components/search.js";
 
 
 const cartList = document.getElementById("cart-list");
@@ -17,6 +18,7 @@ const applyPromoBtn = document.getElementById("apply-promo-btn");
 const checkoutBtn = document.getElementById("checkout-btn");
 
 initCartBadge();
+initSearch();
 
 // Tracks applied promo discount (e.g., 0.10 = 10% off)
 let discountRate = 0;
