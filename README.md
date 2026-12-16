@@ -2,23 +2,35 @@
 
 A front-end e-commerce site built with HTML, SCSS and vanilla JavaScript (ES modules). Product data comes from the [DummyJSON](https://dummyjson.com/docs/products) API. Login, the cart and the wishlist are saved in the browser's `localStorage`.
 
+## Project structure
+
+```
+MegaMart/
+├── index.html, product-category.html, product-view.html, cart.html, wishlist.html
+├── js/
+│   ├── api/          api.js: calls to the DummyJSON products API
+│   ├── services/     auth.js, cart.js, wishlist.js: data saved in localStorage, kept separately for each user
+│   ├── components/   auth-modal.js, cart-badge.js, search.js, loader.js: UI pieces shared across pages
+│   ├── pages/        one entry script per HTML page
+│   └── data/         data.js: fixed content used on the home page
+└── assets/
+    ├── css/          compiled style.css (the file the pages load)
+    ├── scss/         SCSS sources (see Styles below)
+    ├── fonts/        IcoMoon icon font
+    └── images/
+```
+
 ## Pages
 
-| Page                    | Script            | Purpose                                     |
-| ----------------------- | ----------------- | ------------------------------------------- |
-| `index.html`            | `script.js`       | Home page: menus, sliders, product sections |
-| `product-category.html` | `category.js`     | Products in a category, or search results   |
-| `product-view.html`     | `product-view.js` | Product details, add to cart or wishlist    |
-| `cart.html`             | `cart-page.js`    | Cart, promo code, order summary             |
-| `listWish.html`         | `wishlist-page.js`| Wishlist                                    |
+| Page                    | Script                  | Purpose                                     |
+| ----------------------- | ----------------------- | ------------------------------------------- |
+| `index.html`            | `js/pages/home.js`      | Home page: menus, sliders, product sections |
+| `product-category.html` | `js/pages/category.js`  | Products in a category, or search results   |
+| `product-view.html`     | `js/pages/product-view.js` | Product details, add to cart or wishlist |
+| `cart.html`             | `js/pages/cart.js`      | Cart, promo code, order summary             |
+| `wishlist.html`         | `js/pages/wishlist.js`  | Wishlist                                    |
 
-## Shared modules
-
-- `api.js`: calls to the DummyJSON products API
-- `auth.js`, `auth-modal.js`: sign up and sign in (stored in `localStorage`), and the login modal
-- `cart.js`, `listWish.js`: cart and wishlist storage, kept separately for each user
-- `cart-badge.js`, `search.js`, `loader.js`: the header cart count, search dropdown and loading skeletons
-- `data.js`: fixed content used on the home page
+`index.html` also loads `js/components/auth-modal.js` for the login modal.
 
 ## Running locally
 
@@ -31,10 +43,17 @@ npx serve .
 
 ## Styles
 
-The SCSS sources are in `assets/scss/`. The entry file is `style.scss`, which pulls in the partials from `imports/`. The pages load the compiled `assets/scss/style.css`, so recompile it after you change any SCSS:
+The entry file is `assets/scss/style.scss`. It pulls in partials from these folders:
+
+- `abstracts/`: variables and mixins (they produce no CSS)
+- `base/`: reset, global styles, typography
+- `layout/`: utility bar, navbar, toggle options, footer
+- `components/`: loader, sign-up modal, product grid
+- `sections/`: home page sections (slider, smartphones, categories, top brands, essentials)
+- `pages/`: cart, product view, wishlist
+
+Compile it to `assets/css/style.css`. The committed CSS includes vendor prefixes, so use a compiler with autoprefixing turned on, such as the VS Code Live Sass Compiler with its save path set to `/assets/css`. Plain Sass works too, but it leaves the prefixes out:
 
 ```bash
-npx sass --watch assets/scss/style.scss assets/scss/style.css
+npx sass --watch assets/scss/style.scss assets/css/style.css
 ```
-
-Icons come from an IcoMoon font in `assets/scss/icomoon/`.

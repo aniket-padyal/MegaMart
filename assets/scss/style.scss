@@ -1,26 +1,26 @@
 // style.scss (The master file that browser reads)
 
 // 1. Config and Tools (Must be loaded first, generates no CSS)
-@use "imports/variables" as *;
-@use "imports/mixins" as *;
+@use "abstracts/variables" as *;
+@use "abstracts/mixins" as *;
 
 // 2. Base & Resets (Order matters here!)
-@use "imports/reset.scss";
-@use "imports/global.scss";
-@use "imports/typography.scss";
+@use "base/reset";
+@use "base/global";
+@use "base/typography";
 
-@use "imports/utility-bar";
-@use "imports/navbar";
-@use "imports/toggle-options";
-@use "imports/slider";
-@use "imports/smartphone";
-@use "imports/category";
-@use "imports/top-brand";
-@use "imports/essential";
-@use "imports/footer";
-@use "imports/cart";
-@use "imports/all-products-section";
-@use "imports/product-view";
-@use "imports/loader";
-@use "imports/wishlist";
-@use "imports/signup";
+@use "layout/utility-bar";
+@use "layout/navbar";
+@use "layout/toggle-options";
+@use "sections/slider";
+@use "sections/smartphone";
+@use "sections/category";
+@use "sections/top-brand";
+@use "sections/essential";
+@use "layout/footer";
+@use "pages/cart";
+@use "components/all-products-section";
+@use "pages/product-view";
+@use "components/loader";
+@use "pages/wishlist";
+@use "components/signup";
