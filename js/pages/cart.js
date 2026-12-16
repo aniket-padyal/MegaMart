@@ -170,9 +170,10 @@ applyPromoBtn?.addEventListener("click", () => {
 
 // 8. Checkout handler
 checkoutBtn?.addEventListener("click", () => {
-  alert("Thank you for your order!");
-  clearCart();
-  renderCart();
+  // alert("Thank you for your order!");
+  // clearCart();
+  // renderCart();
+  window.location.href = 'checkout.html'
 });
 
 renderCart();

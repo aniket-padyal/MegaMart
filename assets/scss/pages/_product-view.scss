@@ -145,6 +145,10 @@ nav {
         &:hover {
           border-color: $color-primary;
         }
+
+        @include respond-to("laptop") {
+          width: 80%;
+        }
       }
 
       .wishlist {
